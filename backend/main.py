@@ -7,6 +7,7 @@ from app.api.auth_routes import router as auth_router
 from app.api.farm_routes import router as farm_router
 from app.api.weather_routes import router as weather_router
 from app.api.prediction_routes import router as prediction_router
+from app.api.translation_routes import router as translation_router
 
 app = FastAPI(
     title="AI-Based Irrigation Management System",
@@ -28,6 +29,7 @@ app.include_router(auth_router)
 app.include_router(farm_router)
 app.include_router(weather_router)
 app.include_router(prediction_router)
+app.include_router(translation_router)
 
 @app.get("/")
 def home():

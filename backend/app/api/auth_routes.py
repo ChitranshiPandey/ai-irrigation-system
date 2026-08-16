@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from app.schemas.farmer import PasswordChange
 
 from app.database.session import get_db
 from app.models.farmer import Farmer
@@ -60,3 +61,17 @@ def login(payload: FarmerLogin, db: Session = Depends(get_db)):
 @router.get("/me", response_model=FarmerResponse)
 def get_me(current_farmer: Farmer = Depends(get_current_farmer)):
     return current_farmer
+
+
+@router.put("/change-password")
+def change_password(
+    payload: PasswordChange,
+    current_farmer: Farmer = Depends(get_current_farmer),
+    db: Session = Depends(get_db),
+):
+    if not verify_password(payload.current_password, current_farmer.password_hash):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect")
+
+    current_farmer.password_hash = hash_password(payload.new_password)
+    db.commit()
+    return {"message": "Password updated successfully"}

@@ -1,0 +1,16 @@
+{
+  "Random Forest Regressor": {
+    "r2_score": 0.8136458370670652,
+    "mae_mm": 8.682475066666667,
+    "rmse_mm": 13.103026894565835,
+    "train_time_sec": 2.6950483322143555,
+    "predict_time_sec": 0.04053306579589844
+  },
+  "Gradient Boosting Regressor": {
+    "r2_score": 0.8305747359742834,
+    "mae_mm": 8.525301590480268,
+    "rmse_mm": 12.493702737439538,
+    "train_time_sec": 1.1032028198242188,
+    "predict_time_sec": 0.0021042823791503906
+  }
+}
