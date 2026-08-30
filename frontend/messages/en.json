@@ -97,7 +97,10 @@
     "settings": "Settings",
     "addFarm": "Add Farm",
     "farmer": "Farmer",
+    "history": "History",
+    "alerts": "Alerts",
     "signOut": "Sign out"
+    
   },
   "farmsPage": {
     "title": "My Farms",

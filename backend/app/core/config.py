@@ -13,6 +13,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     OPENWEATHER_API_KEY: str  # NEW LINE
     SARVAM_API_KEY: str
+    VAPID_PRIVATE_KEY_PEM: str
+    VAPID_PUBLIC_KEY: str
+    VAPID_CLAIM_EMAIL: str
+    SENDGRID_API_KEY: str = ""
+    SENDGRID_FROM_EMAIL: str = ""
 
     class Config:
         env_file = ".env"
